@@ -11,12 +11,12 @@ jobs:
 
   tag:
     name: Tag release
-    uses: https://git.tainton.uk/actions/gha-workflows/.gitea/workflows/release-with-tag.yaml@main
+    uses: https://git.tainton.uk/actions/actions-workflows/.gitea/workflows/release-with-tag.yaml@main
 
   create_release:
     name: Create Release
     needs: tag
-    uses: actions/gha-workflows/.gitea/workflows/create-release-preexisting-tag.yaml@main
+    uses: actions/actions-workflows/.gitea/workflows/create-release-preexisting-tag.yaml@main
     with:
       tag: ${{ needs.tag.outputs.tag_name }}
       body: ${{ needs.tag.outputs.changelog }}
